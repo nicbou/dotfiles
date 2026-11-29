@@ -39,6 +39,15 @@ function webclip {
     ffmpeg -an -i "$1" -vf "scale='min(1200,iw)':-2" -vcodec libx264 -pix_fmt yuv420p -profile:v baseline -level 3 "$2"
 }
 
+# Convert a black-and-white image to black-on-transparent.
+# Dark pixels stay opaque, white pixels become fully transparent, greys get
+# proportional alpha — useful for stamps, signatures, line art.
+# Usage:
+# `to-transparent signature.png signature-transparent.png`
+function to-transparent-png {
+    magick "$1" -alpha set \( +clone -colorspace gray -negate \) -compose CopyOpacity -composite "$2"
+}
+
 
 function release-to-pypi {
     rm -rf dist/*
