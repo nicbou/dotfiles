@@ -81,7 +81,7 @@ function to-transparent-png {
 
 function release-to-pypi {
     rm -rf dist/*
-    python3 -m build
+    uv build
     twine check dist/*
     twine upload dist/*
 }
