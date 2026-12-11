@@ -29,6 +29,12 @@ parser.add_argument(
     help="move into the specified subdirectory of the project",
 )
 
+parser.add_argument(
+    "--claude",
+    action="store_true",
+    help="launch claude --dangerously-skip-permissions after switching",
+)
+
 argcomplete.autocomplete(parser)
 args = parser.parse_args()
 
@@ -70,4 +76,7 @@ if (project_dir / ".git").exists():
         print(message)
 
 # We can't change the cwd of the parent shell, so we start another shell in that directory
-os.system("bash -l;")
+if args.claude:
+    os.system('bash -l -c "claude --dangerously-skip-permissions"')
+else:
+    os.system("bash -l;")
